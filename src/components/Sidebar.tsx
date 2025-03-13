@@ -1,4 +1,4 @@
-import { useNavigate, Link, useLocation, NavLink } from "react-router-dom";
+import { useNavigate, useLocation, NavLink } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 function Sidebar() {
@@ -9,6 +9,11 @@ function Sidebar() {
 
   const [isConfigOpen, setIsConfigOpen] = useState(() => {
     const savedState = localStorage.getItem("sidebarConfigOpen");
+    return savedState ? JSON.parse(savedState) : false;
+  });
+
+  const [isCustomerOpen, setIsCustomerOpen] = useState(() => {
+    const savedState = localStorage.getItem("sidebarCustomerOpen");
     return savedState ? JSON.parse(savedState) : false;
   });
 
@@ -63,7 +68,7 @@ function Sidebar() {
         <a className="dark:hidden" href="/home">
           <img
             className="default-logo min-h-[30px] max-w-[180px] mt-7"
-            src="vite.svg"
+            src="/vite.svg"
           />
         </a>
 
@@ -227,6 +232,129 @@ function Sidebar() {
                     </span>
                   </NavLink>
                 </div>
+              </div>
+            </div>
+
+            <div className="menu-item pt-2.25 pb-px">
+              <span className="menu-heading uppercase pl-[10px] pr-[10px] text-2sm font-semibold text-blue-50">
+                Clientes
+              </span>
+            </div>
+
+            <div className="menu-item">
+              <div
+                className="menu-link flex items-center grow cursor-pointer border border-transparent gap-[10px] pl-[10px] pr-[10px] py-[6px]"
+                tabIndex={0}
+              >
+                <span className="menu-icon items-start text-blue-50 dark:text-gray-400 w-[20px]">
+                  <i className="ki-filled ki-abstract-12 text-lg"></i>
+                </span>
+                <span className="menu-title text-sm font-semibold text-blue-50 menu-item-active:text-primary menu-link-hover:text-blue-50 relative group">
+                  <NavLink
+                    to="/customers"
+                    end={true}
+                    className={({ isActive }) =>
+                      `menu-link ${
+                        isActive
+                          ? "bg-secondary-active text-gray-200 font-semibold [&>span:first-child]:w-full"
+                          : "border-transparent text-blue-50 [&>span:first-child]:w-0"
+                      }`
+                    }
+                    tabIndex={0}
+                  >
+                    <span className="absolute bottom-0 left-0 block h-[2px] bg-emerald-50 transition-all duration-300 group-hover:w-full" />
+                    <span className="menu-title text-sm font-semibold menu-item-active:text-blue-50 menu-item-active:font-semibold">
+                      Listado de Clientes
+                    </span>
+                  </NavLink>
+                </span>
+              </div>
+            </div>
+            <div className="menu-item">
+              <div
+                className="menu-link flex items-center grow cursor-pointer border border-transparent gap-[10px] pl-[10px] pr-[10px] py-[6px]"
+                tabIndex={0}
+              >
+                <span className="menu-icon items-start text-blue-50 dark:text-gray-400 w-[20px]">
+                  <i className="ki-filled ki-abstract-12 text-lg"></i>
+                </span>
+                <span className="menu-title text-sm font-semibold text-blue-50 menu-item-active:text-primary menu-link-hover:text-blue-50 relative group">
+                  <NavLink
+                    to="/customers/new"
+                    end={false}
+                    className={({ isActive }) =>
+                      `menu-link ${
+                        isActive
+                          ? "bg-secondary-active text-gray-200 font-semibold [&>span:first-child]:w-full"
+                          : "border-transparent text-blue-50 [&>span:first-child]:w-0"
+                      }`
+                    }
+                    tabIndex={0}
+                  >
+                    <span className="absolute bottom-0 left-0 block h-[2px] bg-emerald-50 transition-all duration-300 group-hover:w-full" />
+                    <span className="menu-title text-sm font-semibold menu-item-active:text-blue-50 menu-item-active:font-semibold">
+                      Crear cliente
+                    </span>
+                  </NavLink>
+                </span>
+              </div>
+            </div>
+            <div className="menu-item">
+              <div
+                className="menu-link flex items-center grow cursor-pointer border border-transparent gap-[10px] pl-[10px] pr-[10px] py-[6px]"
+                tabIndex={0}
+              >
+                <span className="menu-icon items-start text-blue-50 dark:text-gray-400 w-[20px]">
+                  <i className="ki-filled ki-abstract-12 text-lg"></i>
+                </span>
+                <span className="menu-title text-sm font-semibold text-blue-50 menu-item-active:text-primary menu-link-hover:text-blue-50 relative group">
+                  <NavLink
+                    to="/customer-categories"
+                    end={true}
+                    className={({ isActive }) =>
+                      `menu-link ${
+                        isActive
+                          ? "bg-secondary-active text-gray-200 font-semibold [&>span:first-child]:w-full"
+                          : "border-transparent text-blue-50 [&>span:first-child]:w-0"
+                      }`
+                    }
+                    tabIndex={0}
+                  >
+                    <span className="absolute bottom-0 left-0 block h-[2px] bg-emerald-50 transition-all duration-300 group-hover:w-full" />
+                    <span className="menu-title text-sm font-semibold menu-item-active:text-blue-50 menu-item-active:font-semibold">
+                      Listado de Categorías
+                    </span>
+                  </NavLink>
+                </span>
+              </div>
+            </div>
+            <div className="menu-item">
+              <div
+                className="menu-link flex items-center grow cursor-pointer border border-transparent gap-[10px] pl-[10px] pr-[10px] py-[6px]"
+                tabIndex={0}
+              >
+                <span className="menu-icon items-start text-blue-50 dark:text-gray-400 w-[20px]">
+                  <i className="ki-filled ki-abstract-12 text-lg"></i>
+                </span>
+                <span className="menu-title text-sm font-semibold text-blue-50 menu-item-active:text-primary menu-link-hover:text-blue-50 relative group">
+                  <NavLink
+                    to="/customer-categories/new"
+                    end={false}
+                    className={({ isActive }) =>
+                      `menu-link ${
+                        isActive
+                          ? "bg-secondary-active text-gray-200 font-semibold [&>span:first-child]:w-full"
+                          : "border-transparent text-blue-50 [&>span:first-child]:w-0"
+                      }`
+                    }
+                    tabIndex={0}
+                  >
+                    <span className="absolute bottom-0 left-0 block h-[2px] bg-emerald-50 transition-all duration-300 group-hover:w-full" />
+                    <span className="menu-title text-sm font-semibold menu-item-active:text-blue-50 menu-item-active:font-semibold">
+                      Crear Categoría
+                    </span>
+                  </NavLink>
+                </span>
               </div>
             </div>
           </div>
